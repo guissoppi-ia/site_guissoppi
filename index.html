@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guissoppi Holdings</title>
+  <meta name="description" content="Guissoppi Holdings — Inteligência, Estratégia e Solidez para o Futuro." />
+  <style>
+    :root{
+      --bg:#000;
+      --bg-soft:#050505;
+      --panel:#020202;
+      --line:#1d1d1d;
+      --text:#f1f1f1;
+      --muted:#bdbdbd;
+      --muted-2:#8f8f8f;
+      --green:#18b653;
+      --green-hover:#159d48;
+      --container:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Arial, Helvetica, sans-serif;
+      font-weight:400;
+    }
+
+    a{color:inherit;text-decoration:none}
+    svg{display:block}
+
+    .site-header{
+      height:66px;
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(0,0,0,.97);
+      border-bottom:1px solid var(--line);
+    }
+    .header-inner{
+      max-width:var(--container);
+      height:100%;
+      margin:0 auto;
+      padding:0 6px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand{
+      font-size:27px;
+      letter-spacing:.4px;
+      font-weight:400;
+      color:#f3f3f3;
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:31px;
+      font-size:16px;
+      color:#cfcfcf;
+    }
+    .nav a{transition:.2s ease}
+    .nav a:hover{color:#fff}
+
+    section{
+      scroll-margin-top:66px;
+    }
+
+    .hero{
+      min-height:798px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      padding:60px 20px 90px;
+    }
+    .hero-content{
+      transform:translateY(-4px);
+      max-width:980px;
+    }
+    .hero h1{
+      margin:0 0 22px;
+      font-size:86px;
+      line-height:1;
+      letter-spacing:6px;
+      font-weight:300;
+    }
+    .hero h2{
+      margin:0 0 42px;
+      font-size:33px;
+      line-height:1.2;
+      font-weight:300;
+    }
+    .hero p{
+      width:min(720px, 92vw);
+      margin:0 auto 42px;
+      color:#c7c7c7;
+      font-size:19px;
+      line-height:1.35;
+    }
+    .outline-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:11px;
+      min-width:308px;
+      height:56px;
+      border:1px solid #4d4d4d;
+      color:#fff;
+      font-size:17px;
+      background:transparent;
+      transition:.2s ease;
+    }
+    .outline-btn:hover{
+      border-color:#777;
+      background:#080808;
+    }
+    .hero-arrow{
+      position:absolute;
+      bottom:28px;
+      left:50%;
+      transform:translateX(-50%);
+      color:#858585;
+      opacity:.9;
+    }
+
+    .about{
+      padding:133px 20px 106px;
+      min-height:746px;
+    }
+    .section-title{
+      margin:0 0 60px;
+      text-align:center;
+      font-size:48px;
+      line-height:1.1;
+      font-weight:300;
+    }
+
+    .about-grid{
+      max-width:1050px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:84px;
+      text-align:center;
+    }
+    .about-item{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    .about-icon{
+      width:56px;
+      height:56px;
+      color:#d4d4d4;
+      margin-bottom:24px;
+    }
+    .about-item h3{
+      margin:0 0 21px;
+      font-size:24px;
+      font-weight:400;
+    }
+    .about-item p{
+      margin:0;
+      color:#dfdfdf;
+      font-size:17px;
+      line-height:1.48;
+    }
+    .about-summary{
+      max-width:780px;
+      margin:67px auto 0;
+      text-align:center;
+      color:#f2f2f2;
+      font-size:18px;
+      line-height:1.6;
+      font-weight:600;
+    }
+
+    .companies{
+      min-height:768px;
+      padding:61px 20px 72px;
+      border-top:1px solid #060606;
+    }
+    .companies .section-title{margin-bottom:25px}
+    .section-subtitle{
+      text-align:center;
+      color:#c7c7c7;
+      font-size:21px;
+      margin:0 0 67px;
+    }
+    .company-grid{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:31px;
+    }
+    .company-card{
+      min-height:234px;
+      border:1px solid #1f1f1f;
+      padding:32px 31px 30px;
+      background:#010101;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+    }
+    .company-icon{
+      width:48px;
+      height:48px;
+      color:#d4d4d4;
+      margin-bottom:28px;
+    }
+    .company-card h3{
+      margin:0 0 20px;
+      font-size:20px;
+      font-weight:700;
+    }
+    .company-card p{
+      margin:0;
+      color:#bcbcbc;
+      font-size:16px;
+      line-height:1.45;
+    }
+
+    .strategy{
+      min-height:800px;
+      padding:131px 20px 64px;
+      border-top:1px solid #1b1b1b;
+    }
+    .strategy .section-title{
+      margin-bottom:31px;
+    }
+    .strategy .section-subtitle{
+      margin-bottom:68px;
+    }
+    .strategy-card{
+      max-width:1150px;
+      min-height:438px;
+      margin:0 auto;
+      border:1px solid #232323;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:47px 55px 39px;
+      text-align:center;
+    }
+    .strategy-icon{
+      width:60px;
+      height:60px;
+      color:#d6d6d6;
+      margin-bottom:34px;
+    }
+    .strategy-card h3{
+      font-size:25px;
+      margin:0 0 28px;
+      font-weight:400;
+    }
+    .strategy-card > p{
+      max-width:900px;
+      margin:0 auto 49px;
+      color:#d5d5d5;
+      font-size:18px;
+      line-height:1.55;
+    }
+    .strategy-features{
+      width:100%;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:31px;
+    }
+    .feature h4{
+      margin:0 0 13px;
+      font-size:17px;
+      font-weight:700;
+    }
+    .feature p{
+      margin:0 auto;
+      color:#a9a9a9;
+      font-size:15px;
+      line-height:1.5;
+      max-width:270px;
+    }
+
+    .contact{
+      min-height:694px;
+      padding:80px 20px 67px;
+      background:#030303;
+      border-top:1px solid #0d0d0d;
+    }
+    .contact .section-title{
+      margin-bottom:30px;
+    }
+    .contact .section-subtitle{
+      margin-bottom:66px;
+    }
+    .contact-grid{
+      max-width:920px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:100px;
+      align-items:center;
+    }
+    .contact-left{
+      display:flex;
+      flex-direction:column;
+      gap:28px;
+    }
+    .contact-row{
+      display:grid;
+      grid-template-columns:24px 1fr;
+      gap:15px;
+      align-items:start;
+    }
+    .contact-row svg{
+      width:22px;height:22px;color:#d8d8d8;margin-top:2px;
+    }
+    .contact-label{
+      display:block;
+      font-size:15px;
+      margin-bottom:7px;
+      font-weight:700;
+    }
+    .contact-value{
+      color:#d0d0d0;
+      font-size:16px;
+      line-height:1.35;
+    }
+    .whatsapp-btn{
+      margin-top:7px;
+      width:315px;
+      height:58px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      background:var(--green);
+      color:#fff;
+      font-size:18px;
+      transition:.2s ease;
+    }
+    .whatsapp-btn:hover{background:var(--green-hover)}
+    .whatsapp-btn svg{width:22px;height:22px}
+
+    .contact-right{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+    .mini-qr-icon{
+      width:43px;height:43px;color:#cfcfcf;margin-bottom:18px;
+    }
+    .qr-caption{
+      color:#bfbfbf;
+      font-size:13px;
+      margin-bottom:14px;
+    }
+    .qr-frame{
+      width:184px;
+      height:184px;
+      background:#fff;
+      border-radius:8px;
+      display:grid;
+      place-items:center;
+      padding:10px;
+    }
+    .qr-frame img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      image-rendering:pixelated;
+    }
+    .fake-qr{
+      width:100%;height:100%;
+      background:
+        linear-gradient(90deg,#000 12%,transparent 12% 20%,#000 20% 29%,transparent 29% 39%,#000 39% 48%,transparent 48% 56%,#000 56% 65%,transparent 65% 72%,#000 72% 79%,transparent 79% 88%,#000 88%),
+        linear-gradient(#000 12%,transparent 12% 20%,#000 20% 29%,transparent 29% 39%,#000 39% 48%,transparent 48% 56%,#000 56% 65%,transparent 65% 72%,#000 72% 79%,transparent 79% 88%,#000 88%);
+      background-size:24px 24px;
+    }
+
+    .footer{
+      max-width:1240px;
+      margin:58px auto 0;
+      border-top:1px solid #2a2a2a;
+      padding:31px 20px 0;
+      text-align:center;
+      color:#a4a4a4;
+      font-size:16px;
+    }
+
+    @media (max-width: 900px){
+      :root{--container:92vw}
+      .site-header{height:auto}
+      .header-inner{padding:18px 20px;gap:20px}
+      .nav{gap:15px;font-size:14px;flex-wrap:wrap;justify-content:flex-end}
+      .hero{min-height:720px}
+      .hero h1{font-size:61px;letter-spacing:4px}
+      .hero h2{font-size:26px}
+      .about-grid,.company-grid,.strategy-features,.contact-grid{grid-template-columns:1fr}
+      .about-grid{gap:52px}
+      .company-grid{max-width:620px}
+      .strategy-card{padding:45px 28px}
+      .strategy-features{gap:34px}
+      .contact-grid{max-width:600px;gap:55px}
+      .contact-left{align-items:center}
+      .contact-row{width:315px}
+      .section-title{font-size:40px}
+    }
+
+    @media (max-width: 560px){
+      .header-inner{align-items:flex-start;flex-direction:column}
+      .nav{justify-content:flex-start}
+      .hero{padding-top:120px}
+      .hero h1{font-size:45px;letter-spacing:2px}
+      .hero h2{font-size:23px}
+      .hero p{font-size:17px}
+      .outline-btn{min-width:260px}
+      .section-title{font-size:34px}
+      .section-subtitle{font-size:18px}
+      .whatsapp-btn,.contact-row{width:100%}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home">Guissoppi</a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#home">Home</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#empresas">Empresas</a>
+        <a href="#estrategia">Estratégia</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Guissoppi</h1>
+        <h2>Inteligência, Estratégia e Solidez para o Futuro</h2>
+        <p>A Guissoppi Holdings é um grupo empresarial que une tecnologia, inteligência<br class="desktop-break"> artificial, sustentabilidade e gestão estratégica em um só ecossistema.</p>
+        <a class="outline-btn" href="#empresas">
+          Conheça Nossas Empresas
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+      <a class="hero-arrow" href="#sobre" aria-label="Ir para Sobre">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
+
+    <section class="about" id="sobre">
+      <h2 class="section-title">Sobre a Holding</h2>
+      <div class="about-grid">
+
+        <article class="about-item">
+          <svg class="about-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="4"/>
+            <circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="4"/>
+            <circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="4"/>
+          </svg>
+          <h3>Missão</h3>
+          <p>Conectar inovação, autonomia e excelência<br>por meio de empresas sustentáveis e<br>inteligentes.</p>
+        </article>
+
+        <article class="about-item">
+          <svg class="about-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M5 32s10-17 27-17 27 17 27 17-10 17-27 17S5 32 5 32Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="4"/>
+          </svg>
+          <h3>Visão</h3>
+          <p>Ser referência em soluções integradas e<br>tecnológicas no Brasil.</p>
+        </article>
+
+        <article class="about-item">
+          <svg class="about-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 53 10 31C2 23 7 10 18 10c6 0 11 3 14 8 3-5 8-8 14-8 11 0 16 13 8 21L32 53Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+          <h3>Valores</h3>
+          <p>Liberdade, Ética, Inteligência, Resultado e<br>Sustentabilidade.</p>
+        </article>
+
+      </div>
+
+      <p class="about-summary">
+        Sob a liderança estratégica de Wesley Rafael Guissoppi, nossa holding opera com atuação solo e altamente<br>
+        escalável, combinando eficiência operacional com visão inovadora para criar um ecossistema<br>
+        empresarial robusto e sustentável.
+      </p>
+    </section>
+
+    <section class="companies" id="empresas">
+      <h2 class="section-title">Nossas Empresas</h2>
+      <p class="section-subtitle">Um ecossistema diversificado de empresas trabalhando em sinergia</p>
+
+      <div class="company-grid">
+
+        <article class="company-card">
+          <svg class="company-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="15" y="7" width="34" height="50" rx="5" stroke="currentColor" stroke-width="4"/>
+            <circle cx="32" cy="48" r="2.5" fill="currentColor"/>
+          </svg>
+          <h3>Essentia 360</h3>
+          <p>Superapp de organização pessoal e familiar.</p>
+        </article>
+
+        <article class="company-card">
+          <svg class="company-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="13" y="18" width="38" height="30" rx="6" stroke="currentColor" stroke-width="4"/>
+            <path d="M32 10v8M22 18v-7h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="25" cy="33" r="3" fill="currentColor"/>
+            <circle cx="39" cy="33" r="3" fill="currentColor"/>
+            <path d="M13 29H7M57 29h-6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <h3>Guissoppi IA</h3>
+          <p>Agentes inteligentes e automações<br>empresariais.</p>
+        </article>
+
+        <article class="company-card">
+          <svg class="company-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M8 18h31v28H8zM39 27h10l7 9v10H39z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="20" cy="48" r="5" stroke="currentColor" stroke-width="4"/>
+            <circle cx="47" cy="48" r="5" stroke="currentColor" stroke-width="4"/>
+          </svg>
+          <h3>Guissoppi Transportadora</h3>
+          <p>Logística com frota própria.</p>
+        </article>
+
+        <article class="company-card">
+          <svg class="company-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M10 50 24 12l10 15 8-10 12 33H10Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+          <h3>Vista do Norte</h3>
+          <p>Turismo, gastronomia e eventos.</p>
+        </article>
+
+        <article class="company-card">
+          <svg class="company-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="m9 43 15-15 10 10 19-19" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M43 19h10v10" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Guissoppi Investimentos</h3>
+          <p>Gestão patrimonial do grupo.</p>
+        </article>
+
+        <article class="company-card">
+          <svg class="company-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M24 11c0 9-9 13-9 22 0 6 5 11 11 11 7 0 12-5 12-12 0-7-5-11-7-14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <path d="M40 9c1 8-2 12-6 16M41 19c8 4 12 10 12 18 0 10-8 18-18 18-5 0-9-1-12-4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <h3>Saneamento Inteligente</h3>
+          <p>Operação e manutenção de ETA/ETE.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="strategy" id="estrategia">
+      <h2 class="section-title">Estrutura e Estratégia</h2>
+      <p class="section-subtitle">Um modelo de negócio enxuto, digital e altamente escalável</p>
+
+      <div class="strategy-card">
+        <svg class="strategy-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="25" y="6" width="14" height="14" rx="2" stroke="currentColor" stroke-width="4"/>
+          <rect x="5" y="42" width="14" height="14" rx="2" stroke="currentColor" stroke-width="4"/>
+          <rect x="25" y="42" width="14" height="14" rx="2" stroke="currentColor" stroke-width="4"/>
+          <rect x="45" y="42" width="14" height="14" rx="2" stroke="currentColor" stroke-width="4"/>
+          <path d="M32 20v10M12 42V34h40v8M32 30v12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+
+        <h3>Ecossistema Integrado</h3>
+        <p>
+          Cada empresa dentro da holding opera de forma autônoma, mas conectada estrategicamente às demais,<br>
+          criando sinergias que potencializam resultados e reduzem custos operacionais.
+        </p>
+
+        <div class="strategy-features">
+          <div class="feature">
+            <h4>Atuação Digital</h4>
+            <p>Processos automatizados e tecnologia de ponta</p>
+          </div>
+          <div class="feature">
+            <h4>Gestão Enxuta</h4>
+            <p>Estrutura otimizada para máxima eficiência</p>
+          </div>
+          <div class="feature">
+            <h4>Escalabilidade</h4>
+            <p>Crescimento sustentável e inteligente</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <h2 class="section-title">Contato</h2>
+      <p class="section-subtitle">Entre em contato conosco para discutir oportunidades e parcerias</p>
+
+      <div class="contact-grid">
+        <div class="contact-left">
+
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <span class="contact-label">Email</span>
+              <a class="contact-value" href="mailto:guissoppi@guissoppi.com">guissoppi@guissoppi.com</a>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6.8 3.8 9.2 3c.7-.2 1.4.1 1.7.8l1.2 3c.3.7.1 1.5-.5 1.9l-1.7 1.2a15 15 0 0 0 4.3 4.3l1.2-1.7c.4-.6 1.2-.8 1.9-.5l3 1.2c.7.3 1 1 .8 1.7l-.8 2.4c-.3.9-1.2 1.6-2.2 1.6C10.7 18.9 5.1 13.3 5.1 6c0-1 .7-1.9 1.7-2.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <span class="contact-label">WhatsApp</span>
+              <a class="contact-value" href="https://wa.me/5582988723078" target="_blank" rel="noopener">(82) 98872-3078</a>
+            </div>
+          </div>
+
+          <a class="whatsapp-btn" href="https://wa.me/5582988723078" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            Fale com Wesley Rafael Guissoppi
+          </a>
+        </div>
+
+        <div class="contact-right">
+          <svg class="mini-qr-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="17" height="17" rx="1" stroke="currentColor" stroke-width="4"/>
+            <rect x="40" y="7" width="17" height="17" rx="1" stroke="currentColor" stroke-width="4"/>
+            <rect x="7" y="40" width="17" height="17" rx="1" stroke="currentColor" stroke-width="4"/>
+            <path d="M32 8v8h8M32 24h8v8M48 32h9v8M32 40h8v8M40 48h8v9M24 32h8M32 56h8" stroke="currentColor" stroke-width="4" stroke-linecap="square"/>
+          </svg>
+          <div class="qr-caption">Escaneie o QR Code para WhatsApp</div>
+          <div class="qr-frame">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQAAAADDfFG0AAAB60lEQVR4nO1a0W4DMQizp/v/X/YeDEnuuoc+HUiDtlqusTQLETCkFL6wn29AgxrUp0l7IUiAvAL2Tlf276MuhF8YH5Gi4tvc6cq+xl8gIIACATq2QO2dtuxrUQTsHhKQHzvw6oS67o8EQAkUdVTOruyL/LU8IxB2lg9m7nRlX1of/3glpCv791HUsSQARd4/oq4v+xJ/2U92VFZJn8zltq7sS1D78JGkaEXBFGCs4tUXRUBMxSUtrSpRE19PFKE4i66IjAMZkn/i6zSnq9QRgMVEJq5ojdqyL6uP3C7b70z6asu+qD5mlDFPoVZD5Kjryr4GRW4dRitYxTLKZGf276KuyOwrawFY7hMhinMetzFDyLI1nrxeR7Qt+6r+UbE6/kZfKUz/+EClvo9hIfwNPdCZ+PpEiUtoeYIf80JCchPZmf27qNVvK12WokJrd/L9NqasD/9YpO7RhB3XlX0VKhpu6whqSdWMtd7s30dpXXYw05d9xsn3d3vMV7Xm9zHEtwDryr5E34esdxskxjBnqfyJrydKkqIpiuq4u8iZf93tuN8GBYhbT+xbj67sa1HZD4GQFDE28XWz2/12/t7EM+rI9ZO/Tjvut2N64xab5/irLfsaf0WB3FIfoPKHTaMnbnbor5f+46D+E+oXi0cTGAijVbcAAAAASUVORK5CYII=" alt="QR Code para WhatsApp">
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">© 2026 Guissoppi Holdings. Todos os direitos reservados.</div>
+    </section>
+  </main>
+</body>
+</html>
